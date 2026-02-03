@@ -41,17 +41,6 @@ Aria enables users to **goal and delegate** - simply describe your desired outco
 - **Client Briefings** - Synthesize relationship history and recent developments
 - **Knowledge Retrieval** - Surface insights from years of institutional knowledge
 
-## Overview
-
-Aria represents a paradigm shift from traditional intranets to an **Agentic Knowledge Fabric** - where users goal and delegate rather than find and navigate.
-
-### Key Features
-
-- **Intent-Driven Interface** - Describe your outcome, let agents orchestrate the work
-- **Specialized AI Agents** - Research Synthesizer, Document Analyst, Expert Finder, and more
-- **Human-in-the-Loop Governance** - Partner verification before client delivery
-- **Knowledge Graph** - Unified access to firm intelligence across 15 years of engagements
-
 ## Getting Started
 
 ### Prerequisites

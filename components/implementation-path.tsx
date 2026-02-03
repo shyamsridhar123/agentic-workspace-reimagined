@@ -72,10 +72,10 @@ const phases = [
 
 export function ImplementationPath() {
   return (
-    <section id="implementation" className="py-16 sm:py-24 px-4 sm:px-6">
+    <section id="implementation" className="py-10 sm:py-14 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold mb-4 text-balance">
+        <div className="text-center mb-8 sm:mb-10">
+          <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold mb-3 text-balance">
             Contoso&apos;s transformation roadmap
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto text-pretty px-2">

@@ -169,7 +169,7 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-[85vh] sm:min-h-[90vh] flex flex-col items-center justify-center px-4 sm:px-6 overflow-hidden pt-20 sm:pt-16">
+    <section className="relative min-h-[70vh] sm:min-h-[75vh] flex flex-col items-center justify-center px-4 sm:px-6 overflow-hidden pt-16 sm:pt-12">
       {/* Ambient glow effect */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[600px] lg:w-[800px] h-[300px] sm:h-[450px] lg:h-[600px] bg-primary/20 rounded-full blur-[100px] sm:blur-[150px] pointer-events-none" />
       <div className="absolute top-1/3 right-1/4 w-[200px] sm:w-[300px] lg:w-[400px] h-[200px] sm:h-[300px] lg:h-[400px] bg-accent/15 rounded-full blur-[80px] sm:blur-[120px] pointer-events-none" />
@@ -190,7 +190,7 @@ export function HeroSection() {
           </span>
         </h1>
 
-        <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 sm:mb-12 text-pretty px-2">
+        <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto mb-6 sm:mb-8 text-pretty px-2">
           Aria is the ambient reasoning layer that connects Contoso&apos;s 2,400 consultants, 
           15 years of engagement history, and specialized AI agents into a unified intelligence 
           fabric. Goal and delegate—not find and navigate.

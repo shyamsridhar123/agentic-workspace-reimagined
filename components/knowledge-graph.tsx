@@ -264,18 +264,18 @@ export function KnowledgeGraph() {
   };
 
   return (
-    <section className="py-16 sm:py-24 px-4 sm:px-6 relative overflow-hidden">
+    <section className="py-10 sm:py-14 px-4 sm:px-6 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative">
-        <div className="text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-border bg-secondary/50 mb-4 sm:mb-6">
+        <div className="text-center mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-border bg-secondary/50 mb-3 sm:mb-4">
             <Network className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary" />
             <span className="text-xs sm:text-sm text-muted-foreground">
               Contoso Knowledge Graph
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold mb-4 text-balance">
+          <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold mb-3 text-balance">
             Ground truth, not document chaos
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto text-pretty px-2">

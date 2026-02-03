@@ -105,10 +105,10 @@ export function AgentCards() {
   const [selectedAgent, setSelectedAgent] = useState<string | null>(null);
 
   return (
-    <section id="agents" className="py-16 sm:py-24 px-4 sm:px-6">
+    <section id="agents" className="py-10 sm:py-14 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-border bg-secondary/50 mb-4 sm:mb-6">
+        <div className="text-center mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-border bg-secondary/50 mb-3 sm:mb-4">
             <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary" />
             <span className="text-xs sm:text-sm text-muted-foreground">
               Contoso Agentic Workforce

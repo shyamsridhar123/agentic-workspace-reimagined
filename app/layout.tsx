@@ -10,7 +10,6 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: 'Aria | Contoso Services Agentic Workspace',
   description: 'The post-intranet workspace where Contoso Services experts and autonomous agents co-orchestrate exceptional client outcomes',
-  generator: 'v0.app',
   icons: {
     icon: [
       {

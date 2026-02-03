@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aria - Contoso Services Agentic Workspace
+
+Aria is the ambient reasoning layer that connects Contoso's 2,400 consultants, 15 years of engagement history, and specialized AI agents into a unified intelligence fabric.
+
+## Overview
+
+Aria represents a paradigm shift from traditional intranets to an **Agentic Knowledge Fabric** - where users goal and delegate rather than find and navigate.
+
+### Key Features
+
+- **Intent-Driven Interface** - Describe your outcome, let agents orchestrate the work
+- **Specialized AI Agents** - Research Synthesizer, Document Analyst, Expert Finder, and more
+- **Human-in-the-Loop Governance** - Partner verification before client delivery
+- **Knowledge Graph** - Unified access to firm intelligence across 15 years of engagements
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- pnpm (recommended) or npm
+
+### Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# Install dependencies
+pnpm install
+
+# Run development server
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm build
+```
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Framework**: Next.js 16 (App Router)
+- **Styling**: Tailwind CSS
+- **UI Components**: Radix UI primitives
+- **Icons**: Lucide React
+- **Fonts**: Geist (Sans & Mono)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+aria/
+├── app/              # Next.js App Router pages
+├── components/       # React components
+│   ├── ui/          # Base UI components
+│   └── ...          # Feature components
+├── lib/             # Utilities and helpers
+├── public/          # Static assets
+└── docs/            # Documentation
+```
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Proprietary - Contoso Services

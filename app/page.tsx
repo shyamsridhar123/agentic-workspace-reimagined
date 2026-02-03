@@ -4,7 +4,6 @@ import { ShiftComparison } from "@/components/shift-comparison";
 import { KnowledgeGraph } from "@/components/knowledge-graph";
 import { AgentCards } from "@/components/agent-cards";
 import { CapabilitiesSection } from "@/components/capabilities-section";
-import { OrchestrationDemo } from "@/components/orchestration-demo";
 import { ImplementationPath } from "@/components/implementation-path";
 import { CTASection } from "@/components/cta-section";
 import { Footer } from "@/components/footer";
@@ -18,7 +17,6 @@ export default function Home() {
       <KnowledgeGraph />
       <AgentCards />
       <CapabilitiesSection />
-      <OrchestrationDemo />
       <ImplementationPath />
       <CTASection />
       <Footer />

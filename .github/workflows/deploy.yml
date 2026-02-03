@@ -15,6 +15,10 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+defaults:
+  run:
+    working-directory: .
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -32,26 +36,23 @@ jobs:
         with:
           node-version: "20"
           cache: "pnpm"
-          cache-dependency-path: aria/pnpm-lock.yaml
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
       - name: Install dependencies
         run: pnpm install
-        working-directory: aria
 
       - name: Build
         run: pnpm build
-        working-directory: aria
 
       - name: Add .nojekyll
-        run: touch aria/out/.nojekyll
+        run: touch out/.nojekyll
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: aria/out
+          path: out
 
   deploy:
     environment:

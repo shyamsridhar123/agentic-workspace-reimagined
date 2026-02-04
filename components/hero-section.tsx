@@ -168,41 +168,213 @@ export function HeroSection() {
 
   const showPanel = viewState !== "idle";
 
-  // Mock report data
-  const mockReport = {
-    title: "Northwind Traders Acquisition Risk Assessment",
-    generatedAt: "February 3, 2026 at 2:47 PM",
-    confidentiality: "Confidential - Partner Review Required",
-    summary: {
-      overallRisk: "Medium-High",
-      recommendation: "Proceed with caution - address key concerns before final offer",
-      keyFindings: [
-        { label: "Financial Health", status: "warning", detail: "Revenue declining 8% YoY, but EBITDA margins stable" },
-        { label: "Market Position", status: "success", detail: "Strong #2 position in specialty foods distribution" },
-        { label: "Regulatory", status: "warning", detail: "Pending FDA inspection on 2 facilities" },
-        { label: "Technology", status: "danger", detail: "Legacy ERP system requires $4.2M modernization" },
-        { label: "Talent", status: "success", detail: "Strong management team with 15+ year average tenure" },
-        { label: "Synergies", status: "success", detail: "Estimated $12M annual cost synergies achievable by Year 2" },
+  // Mock report data based on intent type
+  const getMockReportForIntent = useCallback((intentText: string) => {
+    if (intentText.toLowerCase().includes("consultant") || intentText.toLowerCase().includes("healthcare")) {
+      return {
+        title: "Healthcare M&A Consultant Search Results",
+        generatedAt: "February 3, 2026 at 2:47 PM",
+        confidentiality: "Internal Use - Staffing Coordination",
+        summary: {
+          overallRisk: "High Match",
+          recommendation: "8 senior consultants identified with strong healthcare M&A experience and availability",
+          keyFindings: [
+            { label: "Availability", status: "success", detail: "18 consultants available next month, 8 with direct M&A experience" },
+            { label: "Healthcare Expertise", status: "success", detail: "Average 7.2 years in healthcare sector engagements" },
+            { label: "M&A Track Record", status: "success", detail: "Combined 34 healthcare M&A deals completed" },
+            { label: "Geographic Spread", status: "warning", detail: "6 in East Coast, 2 in West Coast - may need travel coordination" },
+            { label: "Seniority Mix", status: "success", detail: "3 Partners, 3 Directors, 2 Senior Managers" },
+            { label: "Utilization", status: "warning", detail: "Current average utilization 78% - capacity available" },
+          ],
+        },
+        riskMatrix: [
+          { category: "Skill Match", level: "Low", score: 2.1, items: ["All candidates have relevant certifications", "Strong peer reviews on past engagements"] },
+          { category: "Availability Risk", level: "Medium", score: 4.5, items: ["2 consultants have tentative holds", "Holiday schedules may impact December availability"] },
+          { category: "Travel Requirements", level: "Medium", score: 5.2, items: ["Client site in Chicago", "Most candidates based in NY/DC"] },
+          { category: "Budget Alignment", level: "Low", score: 2.8, items: ["Rates within client budget range", "Flexible on engagement structure"] },
+        ],
+        sources: [
+          { type: "Talent Database", count: 47, description: "Consultant profiles and skills inventory" },
+          { type: "Project History", count: 156, description: "Past healthcare M&A engagement records" },
+          { type: "Availability System", count: 18, description: "Real-time scheduling data" },
+        ],
+        experts: [
+          { name: "Jennifer Walsh", role: "Partner, Healthcare Practice", expertise: "Hospital M&A", available: true },
+          { name: "Robert Chen", role: "Director, Strategy", expertise: "Pharma Consolidation", available: true },
+          { name: "Amanda Foster", role: "Senior Manager", expertise: "Healthcare IT Integration", available: true },
+          { name: "Marcus Thompson", role: "Director", expertise: "Post-Merger Integration", available: false },
+        ],
+      };
+    } else if (intentText.toLowerCase().includes("proposal") || intentText.toLowerCase().includes("fabrikam")) {
+      return {
+        title: "Fabrikam-Based Proposal Draft",
+        generatedAt: "February 3, 2026 at 2:47 PM",
+        confidentiality: "Draft - Partner Review Required",
+        summary: {
+          overallRisk: "Strong Foundation",
+          recommendation: "Proposal draft ready with 8 replicable success patterns from Fabrikam engagement",
+          keyFindings: [
+            { label: "Case Relevance", status: "success", detail: "Fabrikam transformation 87% similar to prospect requirements" },
+            { label: "Outcome Metrics", status: "success", detail: "$23M cost savings achieved, 40% efficiency improvement documented" },
+            { label: "Timeline Accuracy", status: "success", detail: "Delivered 2 weeks ahead of schedule with similar scope" },
+            { label: "Team Structure", status: "success", detail: "Optimal team composition identified from past success" },
+            { label: "Risk Mitigations", status: "warning", detail: "3 lessons learned to incorporate from Fabrikam challenges" },
+            { label: "Pricing Benchmark", status: "success", detail: "Competitive pricing model validated against 12 similar deals" },
+          ],
+        },
+        riskMatrix: [
+          { category: "Scope Creep Risk", level: "Medium", score: 4.8, items: ["Define clear boundaries upfront", "Include change management clause"] },
+          { category: "Timeline Risk", level: "Low", score: 2.5, items: ["Buffer built into key milestones", "Resource availability confirmed"] },
+          { category: "Technical Complexity", level: "Medium", score: 5.1, items: ["Legacy system integration challenges", "Data migration requirements"] },
+          { category: "Stakeholder Alignment", level: "Low", score: 3.0, items: ["Executive sponsorship confirmed", "Clear governance structure"] },
+        ],
+        sources: [
+          { type: "Fabrikam Artifacts", count: 156, description: "Project documents, deliverables, and retrospectives" },
+          { type: "Proposal Library", count: 34, description: "Similar transformation proposals" },
+          { type: "Pricing Database", count: 12, description: "Competitive pricing benchmarks" },
+        ],
+        experts: [
+          { name: "Patricia Reynolds", role: "Partner, Transformation", expertise: "Digital Transformation", available: true },
+          { name: "James Mitchell", role: "Director", expertise: "Change Management", available: true },
+          { name: "Karen Lee", role: "Senior Manager", expertise: "Process Optimization", available: true },
+          { name: "Steven Brooks", role: "Partner", expertise: "Technology Strategy", available: true },
+        ],
+      };
+    } else if (intentText.toLowerCase().includes("brief") || intentText.toLowerCase().includes("alpine")) {
+      return {
+        title: "Alpine Industries Executive Brief",
+        generatedAt: "February 3, 2026 at 2:47 PM",
+        confidentiality: "Confidential - Steering Committee Prep",
+        summary: {
+          overallRisk: "Well Prepared",
+          recommendation: "Comprehensive brief ready for tomorrow's steering committee with key talking points",
+          keyFindings: [
+            { label: "Relationship Status", status: "success", detail: "14 past engagements, strong partnership over 8 years" },
+            { label: "Current Initiatives", status: "success", detail: "3 active projects totaling $4.2M in revenue" },
+            { label: "Recent News", status: "warning", detail: "Q3 earnings miss, new CEO announced last month" },
+            { label: "Key Stakeholders", status: "success", detail: "12 executive contacts mapped with relationship owners" },
+            { label: "Opportunities", status: "success", detail: "2 pipeline opportunities worth $8M identified" },
+            { label: "Competitive Intel", status: "warning", detail: "Competitor McKinsey shortlisted for digital transformation" },
+          ],
+        },
+        riskMatrix: [
+          { category: "Relationship Health", level: "Low", score: 2.8, items: ["Strong NPS scores", "Regular executive touchpoints"] },
+          { category: "Revenue Risk", level: "Medium", score: 4.2, items: ["Budget pressures from earnings miss", "Potential project delays"] },
+          { category: "Competitive Pressure", level: "Medium", score: 5.5, items: ["McKinsey actively pursuing account", "Need to differentiate on innovation"] },
+          { category: "Leadership Transition", level: "High", score: 6.8, items: ["New CEO may reset vendor relationships", "Unknown strategic priorities"] },
+        ],
+        sources: [
+          { type: "CRM Data", count: 89, description: "Client interactions and meeting notes" },
+          { type: "News & Filings", count: 15, description: "Recent press releases and SEC filings" },
+          { type: "Internal Wiki", count: 34, description: "Account team knowledge and insights" },
+        ],
+        experts: [
+          { name: "Richard Hayes", role: "Partner, Account Lead", expertise: "Manufacturing", available: true },
+          { name: "Diana Patel", role: "Director", expertise: "Supply Chain", available: true },
+          { name: "Thomas Wright", role: "Senior Manager", expertise: "Digital Operations", available: false },
+          { name: "Michelle Adams", role: "Partner", expertise: "CEO Advisory", available: true },
+        ],
+      };
+    }
+    
+    // Default: Northwind risk assessment
+    return {
+      title: "Northwind Traders Acquisition Risk Assessment",
+      generatedAt: "February 3, 2026 at 2:47 PM",
+      confidentiality: "Confidential - Partner Review Required",
+      summary: {
+        overallRisk: "Medium-High",
+        recommendation: "Proceed with caution - address key concerns before final offer",
+        keyFindings: [
+          { label: "Financial Health", status: "warning", detail: "Revenue declining 8% YoY, but EBITDA margins stable" },
+          { label: "Market Position", status: "success", detail: "Strong #2 position in specialty foods distribution" },
+          { label: "Regulatory", status: "warning", detail: "Pending FDA inspection on 2 facilities" },
+          { label: "Technology", status: "danger", detail: "Legacy ERP system requires $4.2M modernization" },
+          { label: "Talent", status: "success", detail: "Strong management team with 15+ year average tenure" },
+          { label: "Synergies", status: "success", detail: "Estimated $12M annual cost synergies achievable by Year 2" },
+        ],
+      },
+      riskMatrix: [
+        { category: "Financial Risk", level: "Medium", score: 6.2, items: ["Working capital management", "Customer concentration (top 5 = 42%)"] },
+        { category: "Operational Risk", level: "High", score: 7.8, items: ["Aging cold storage facilities", "Supply chain single points of failure"] },
+        { category: "Legal/Regulatory", level: "Medium", score: 5.5, items: ["Pending litigation ($2.3M exposure)", "Environmental compliance gaps"] },
+        { category: "Strategic Risk", level: "Low", score: 3.2, items: ["Market growth trajectory", "Competitive positioning"] },
       ],
-    },
-    riskMatrix: [
-      { category: "Financial Risk", level: "Medium", score: 6.2, items: ["Working capital management", "Customer concentration (top 5 = 42%)"] },
-      { category: "Operational Risk", level: "High", score: 7.8, items: ["Aging cold storage facilities", "Supply chain single points of failure"] },
-      { category: "Legal/Regulatory", level: "Medium", score: 5.5, items: ["Pending litigation ($2.3M exposure)", "Environmental compliance gaps"] },
-      { category: "Strategic Risk", level: "Low", score: 3.2, items: ["Market growth trajectory", "Competitive positioning"] },
-    ],
-    sources: [
-      { type: "Internal", count: 23, description: "Contoso M&A case studies and frameworks" },
-      { type: "Client Docs", count: 847, description: "Northwind financial statements and reports" },
-      { type: "External", count: 156, description: "Market research and industry analysis" },
-    ],
-    experts: [
-      { name: "Sarah Chen", role: "Partner, M&A Practice", expertise: "Food & Beverage", available: true },
-      { name: "Michael Torres", role: "Director, Due Diligence", expertise: "Financial Analysis", available: true },
-      { name: "Lisa Park", role: "Senior Manager", expertise: "Regulatory Compliance", available: false },
-      { name: "David Kim", role: "Partner", expertise: "Technology M&A", available: true },
-    ],
-  };
+      sources: [
+        { type: "Internal", count: 23, description: "Contoso M&A case studies and frameworks" },
+        { type: "Client Docs", count: 847, description: "Northwind financial statements and reports" },
+        { type: "External", count: 156, description: "Market research and industry analysis" },
+      ],
+      experts: [
+        { name: "Sarah Chen", role: "Partner, M&A Practice", expertise: "Food & Beverage", available: true },
+        { name: "Michael Torres", role: "Director, Due Diligence", expertise: "Financial Analysis", available: true },
+        { name: "Lisa Park", role: "Senior Manager", expertise: "Regulatory Compliance", available: false },
+        { name: "David Kim", role: "Partner", expertise: "Technology M&A", available: true },
+      ],
+    };
+  }, []);
+
+  const mockReport = getMockReportForIntent(intent);
+
+  // Get output preview items based on intent type
+  const getOutputPreview = useCallback((intentText: string) => {
+    if (intentText.toLowerCase().includes("consultant") || intentText.toLowerCase().includes("healthcare")) {
+      return {
+        description: "I've identified available consultants matching your criteria. Here's what was found:",
+        items: [
+          { icon: <Users className="w-3.5 h-3.5 text-purple-400" />, label: "8 Matching Consultants" },
+          { icon: <Calendar className="w-3.5 h-3.5 text-cyan-400" />, label: "Availability Confirmed" },
+          { icon: <FileText className="w-3.5 h-3.5 text-primary" />, label: "Skills Assessment" },
+          { icon: <Database className="w-3.5 h-3.5 text-emerald-400" />, label: "156 Past Engagements" },
+        ],
+        totalSources: 221,
+        governance: { required: false, message: "Ready for staffing coordination" },
+        buttonLabel: "View Consultant Matches",
+      };
+    } else if (intentText.toLowerCase().includes("proposal") || intentText.toLowerCase().includes("fabrikam")) {
+      return {
+        description: "I've drafted a proposal based on the Fabrikam success patterns. Here's what was created:",
+        items: [
+          { icon: <FileText className="w-3.5 h-3.5 text-primary" />, label: "Proposal Draft" },
+          { icon: <Zap className="w-3.5 h-3.5 text-yellow-400" />, label: "8 Success Patterns" },
+          { icon: <Database className="w-3.5 h-3.5 text-emerald-400" />, label: "Pricing Benchmark" },
+          { icon: <Users className="w-3.5 h-3.5 text-purple-400" />, label: "Team Structure" },
+        ],
+        totalSources: 202,
+        governance: { required: true, message: "Partner sign-off required before submission" },
+        buttonLabel: "View Proposal Draft",
+      };
+    } else if (intentText.toLowerCase().includes("brief") || intentText.toLowerCase().includes("alpine")) {
+      return {
+        description: "I've compiled an executive brief for your steering committee. Here's what's ready:",
+        items: [
+          { icon: <FileText className="w-3.5 h-3.5 text-primary" />, label: "Executive One-Pager" },
+          { icon: <Users className="w-3.5 h-3.5 text-purple-400" />, label: "12 Key Contacts" },
+          { icon: <MessageSquare className="w-3.5 h-3.5 text-cyan-400" />, label: "15 News Items" },
+          { icon: <Database className="w-3.5 h-3.5 text-emerald-400" />, label: "Relationship History" },
+        ],
+        totalSources: 138,
+        governance: { required: false, message: "Ready for your review" },
+        buttonLabel: "View Executive Brief",
+      };
+    }
+    
+    // Default: Risk assessment
+    return {
+      description: "I've prepared your requested output. Here's what was synthesized:",
+      items: [
+        { icon: <FileText className="w-3.5 h-3.5 text-primary" />, label: "Executive Summary" },
+        { icon: <Database className="w-3.5 h-3.5 text-emerald-400" />, label: "Risk Matrix (12 categories)" },
+        { icon: <Users className="w-3.5 h-3.5 text-purple-400" />, label: "4 Expert Contacts" },
+        { icon: <FileText className="w-3.5 h-3.5 text-cyan-400" />, label: "1,026 Source Documents" },
+      ],
+      totalSources: 1026,
+      governance: { required: true, message: "Queued for verification before client delivery" },
+      buttonLabel: "View Full Report",
+    };
+  }, []);
+
+  const outputPreview = getOutputPreview(intent);
 
   return (
     <>
@@ -450,46 +622,48 @@ export function HeroSection() {
               {/* Output preview */}
               <div className="p-4 rounded-xl bg-card border border-border">
                 <p className="text-sm text-foreground mb-3">
-                  I&apos;ve prepared your requested output. Here&apos;s what was synthesized:
+                  {outputPreview.description}
                 </p>
                 <div className="flex flex-wrap gap-2 mb-4">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary text-xs font-medium">
-                    <FileText className="w-3.5 h-3.5 text-primary" />
-                    Executive Summary
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary text-xs font-medium">
-                    <Database className="w-3.5 h-3.5 text-emerald-400" />
-                    Risk Matrix (12 categories)
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary text-xs font-medium">
-                    <Users className="w-3.5 h-3.5 text-purple-400" />
-                    4 Expert Contacts
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary text-xs font-medium">
-                    <FileText className="w-3.5 h-3.5 text-cyan-400" />
-                    1,026 Source Documents
-                  </span>
+                  {outputPreview.items.map((item, idx) => (
+                    <span key={idx} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary text-xs font-medium">
+                      {item.icon}
+                      {item.label}
+                    </span>
+                  ))}
                 </div>
 
                 {/* Human-in-the-loop governance message */}
-                <div className="flex items-center gap-2 p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 mb-4">
-                  <div className="w-6 h-6 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0">
-                    <Shield className="w-3.5 h-3.5 text-amber-400" />
+                {outputPreview.governance.required ? (
+                  <div className="flex items-center gap-2 p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 mb-4">
+                    <div className="w-6 h-6 rounded-full bg-amber-500/20 flex items-center justify-center shrink-0">
+                      <Shield className="w-3.5 h-3.5 text-amber-400" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs text-amber-400 font-medium">Partner Review Required</p>
+                      <p className="text-[10px] text-amber-400/70">{outputPreview.governance.message}</p>
+                    </div>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 shrink-0">
+                      Human-in-Loop
+                    </span>
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs text-amber-400 font-medium">Partner Review Required</p>
-                    <p className="text-[10px] text-amber-400/70">Queued for verification before client delivery</p>
+                ) : (
+                  <div className="flex items-center gap-2 p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 mb-4">
+                    <div className="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs text-emerald-400 font-medium">Ready to View</p>
+                      <p className="text-[10px] text-emerald-400/70">{outputPreview.governance.message}</p>
+                    </div>
                   </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 shrink-0">
-                    Human-in-Loop
-                  </span>
-                </div>
+                )}
 
                 <Button 
                   className="w-full gap-2"
                   onClick={() => setViewState("report")}
                 >
-                  View Full Report <ChevronRight className="w-4 h-4" />
+                  {outputPreview.buttonLabel} <ChevronRight className="w-4 h-4" />
                 </Button>
               </div>
             </div>
